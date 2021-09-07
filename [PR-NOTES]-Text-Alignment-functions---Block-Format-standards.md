@@ -7,7 +7,7 @@ This PR involves the following changes
 
 Listed below are notable changes with their locations. I'll try to be as brief as possible while still explains clearly of what they are trying to do.
 
-#### Enforce Block Format exclusivity by rule
+### Enforce Block Format exclusivity by rule
 
 Change locations:
 
@@ -17,7 +17,7 @@ Change locations:
 Since the `ResolveLineFormatRule` class rule is to resolve the line format, then I think the block format exclusivity should also be handled and enforced here. The `removedBlocks` variable will contain unsets (value = null) for any existing operation exclusive attributes, therefore it will act like a "toggle" to turn off existing exclusive format and turn on the new
 exclusive format.
 
-#### `Block` style now can contain multiple attributes
+### `Block` style now can contain multiple attributes
 
 Change locations:
 
@@ -62,7 +62,7 @@ without list? or inside a list?). At the moment of writing, this information is 
 
 Any exclusive style shall be guaranteed to exist only as one style among several inclusive styles. The "dangerous" part for now is, the `Style.getBlockExceptHeader()` method now becomes ambiguous as this method only returns one block style. So now we have to be careful for its usage. I've checked the `getBlockExceptHeader()` references and it has been used in several places. For most usages, it's only used for flow control only (only checks for its presence), except the one in the `TextLine._getLineStyle()` where it is used as a base style for the line. Read the modification in the `_getLineStyle()` for details.
 
-#### More specific conditionals to handle different formats
+### More specific conditionals to handle different formats
 
 Change locations:
 
@@ -86,14 +86,14 @@ Change locations:
 - lib/src/widgets/text_line.dart:156
   Added more specific conditions to not always defaulted to `lists` style.
 
-#### Toolbar button for Text Alignment
+### Toolbar button for Text Alignment
 
 Change locations:
 
 - lib/src/widgets/toolbar.dart:(various line numbers)
   Added alignment buttons in toolbar.
 
-#### Remove some existing Toolbar behaviors in regards of the new Block Format Exclusivity rule
+### Remove some existing Toolbar behaviors in regards of the new Block Format Exclusivity rule
 
 Change locations:
 
@@ -102,6 +102,6 @@ Change locations:
 
 I've removed the `isInCodeBlock` checking here. I know that this is required to disable other toolbar buttons while in CodeBlock mode. But, since the block format exclusivity is now centrally handled in `ResolveLineFormatRule` class, I feel that handling at the toolbar level is not necessary anymore (CMIIW).
 
-#### Additional Notes For Improvement Later
+### Additional Notes For Improvement Later
 
 One last note, after learning much of the code base, I think the implementation of `Block` class to handle the block visual rendering, such as lists numbers / code blocks / block quotes / etc (probably includes the image and video), feels rather "hacky". I don't know if you've considered of trying to implement the rendering those block formats in pure `RichText` inline spans? because the spans can support `WidgetSpan`, we could convert those block formats to real widgets (probably needs to dive down into `RenderObject` a little bit, depends on the situation) and let Flutter handle the rendering. This way, combined block formats (for example, a block quote complete with its decoration, combined with centered alignment or RTL direction) can be combined safely without dependencies on different parts of the code base, and correctly rendered without (I think) much effort, CMIIW. But this will be such a Huge Task to complete, so... let's see :D.
